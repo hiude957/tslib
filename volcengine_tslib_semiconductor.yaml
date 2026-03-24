@@ -1,0 +1,125 @@
+TaskName: "semi-tslib-formal-train"
+Description: "Semiconductor APC forecasting with TSLib"
+Tags:
+  - semiconductor
+  - tslib
+  - apc
+
+ImageUrl: "vemlp-cn-beijing.cr.volces.com/preset-images/cuda:11.8.0-py3.11-ubuntu22.04"
+ResourceQueueID: "q-20251208142439-4kfx7"
+Framework: "Custom"
+AccessType: "Queue"
+
+TaskRoleSpecs:
+  - RoleName: "worker"
+    RoleReplicas: 1
+    Flavor: "ml.pni2.3xlarge"
+
+ActiveDeadlineSeconds: 172800
+DelayExitTimeSeconds: 300
+EnableTensorBoard: false
+
+Envs:
+  - Name: "PYTHONUNBUFFERED"
+    Value: "1"
+  - Name: "CUDA_VISIBLE_DEVICES"
+    Value: "0"
+
+Storages:
+  - Type: "Vepfs"
+    MountPath: "/vepfs-mlp2"
+    SubPath: "mlp-public/250259/lyh"
+
+Entrypoint: |
+  set -e
+  echo "[job] start at $(date)"
+  echo "[job] list mount root"
+  ls -lah /vepfs-mlp2 || true
+  echo "[job] list project root"
+  ls -lah /vepfs-mlp2/Time-Series-Library-main || true
+  echo "[job] list conda env"
+  ls -lah /vepfs-mlp2/miniconda3/envs/tslib/bin || true
+  nvidia-smi || true
+
+  cd /vepfs-mlp2/Time-Series-Library-main
+
+  /vepfs-mlp2/miniconda3/envs/tslib/bin/python run.py \
+    --task_name long_term_forecast \
+    --is_training 1 \
+    --model_id semi_formal \
+    --model SemiconductorIOTransformer \
+    --data semiconductor \
+    --root_path /vepfs-mlp2/semiconductor_processed \
+    --data_path event_table.csv \
+    --features M \
+    --target dummy \
+    --freq s \
+    --seq_len 96 \
+    --label_len 0 \
+    --pred_len 16 \
+    --enc_in 120 \
+    --dec_in 114 \
+    --c_out 114 \
+    --d_model 256 \
+    --n_heads 4 \
+    --e_layers 2 \
+    --d_layers 1 \
+    --d_ff 256 \
+    --factor 3 \
+    --dropout 0.1 \
+    --embed timeF \
+    --activation gelu \
+    --batch_size 32 \
+    --learning_rate 1e-4 \
+    --train_epochs 20 \
+    --patience 3 \
+    --node_dim 16 \
+    --des formal \Entrypoint: |
+  set -e
+  echo "[job] start at $(date)"
+  echo "[job] list mount root"
+  ls -lah /vepfs-mlp2 || true
+  echo "[job] list project root"
+  ls -lah /vepfs-mlp2/Time-Series-Library-main || true
+  echo "[job] list conda env"
+  ls -lah /vepfs-mlp2/miniconda3/envs/tslib/bin || true
+  nvidia-smi || true
+
+  cd /vepfs-mlp2/Time-Series-Library-main
+
+  /vepfs-mlp2/miniconda3/envs/tslib/bin/python run.py \
+    --task_name long_term_forecast \
+    --is_training 1 \
+    --model_id semi_formal \
+    --model SemiconductorIOTransformer \
+    --data semiconductor \
+    --root_path /vepfs-mlp2/semiconductor_processed \
+    --data_path event_table.csv \
+    --features M \
+    --target dummy \
+    --freq s \
+    --seq_len 96 \
+    --label_len 0 \
+    --pred_len 16 \
+    --enc_in 120 \
+    --dec_in 114 \
+    --c_out 114 \
+    --d_model 256 \
+    --n_heads 4 \
+    --e_layers 2 \
+    --d_layers 1 \
+    --d_ff 256 \
+    --factor 3 \
+    --dropout 0.1 \
+    --embed timeF \
+    --activation gelu \
+    --batch_size 32 \
+    --learning_rate 1e-4 \
+    --train_epochs 20 \
+    --patience 3 \
+    --node_dim 16 \
+    --des formal \
+    --itr 1
+    --itr 1
+
+  echo "[job] done at $(date)"

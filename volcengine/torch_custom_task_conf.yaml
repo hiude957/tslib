@@ -1,0 +1,9 @@
+TaskType: CustomTask
+Framework: PyTorch
+Entrypoint: bash /root/code/semiconductor_tslib_current_layout/scripts/run_local_full.sh
+Resource:
+  CPU: "8"
+  Memory: "32Gi"
+  GPU: "1"
+ImageUrl: "your-image-url"
+UserCodePath: "/root/code"

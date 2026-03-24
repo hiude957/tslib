@@ -1,0 +1,27 @@
+{
+  "raw_rows": 140740,
+  "parsed_rows": 140740,
+  "apc_state_rows": 53189,
+  "io_event_rows_before_alignment": 8641,
+  "event_rows_after_alignment": 8641,
+  "num_apc": 114,
+  "num_dropped_empty_apc": 2,
+  "dropped_empty_apc_cols": [
+    "Col_116",
+    "Col_118"
+  ],
+  "num_io": 86,
+  "train_rows": 6048,
+  "val_rows": 1296,
+  "test_rows": 1297,
+  "events_without_apc_history": 0,
+  "output_event_csv": "/vepfs-mlp2/mlp-public/250259/lyh/semiconductor_processed/event_table.csv",
+  "output_meta_json": "/vepfs-mlp2/mlp-public/250259/lyh/semiconductor_processed/meta.json",
+  "output_summary_json": "/vepfs-mlp2/mlp-public/250259/lyh/semiconductor_processed/summary.json",
+  "alignment": {
+    "method": "merge_asof(direction='backward')",
+    "uses_future_apc": false,
+    "drop_events_without_history": false,
+    "events_without_history": 0
+  }
+}
