@@ -1,0 +1,59 @@
+TaskName: "semi-tslib-formal-train"
+Description: "Semiconductor APC forecasting with patched TSLib and wandb logging"
+Tags:
+  - semiconductor
+  - tslib
+  - apc
+  - wandb
+
+ImageUrl: "vemlp-cn-beijing.cr.volces.com/preset-images/cuda:11.8.0-py3.11-ubuntu22.04"
+ResourceQueueID: "q-20251208142439-4kfx7"
+Framework: "Custom"
+AccessType: "Queue"
+
+TaskRoleSpecs:
+  - RoleName: "worker"
+    RoleReplicas: 1
+    Flavor: "ml.pni2.3xlarge"
+
+ActiveDeadlineSeconds: 172800
+DelayExitTimeSeconds: 300
+EnableTensorBoard: false
+
+Envs:
+  - Name: "PYTHONUNBUFFERED"
+    Value: "1"
+  - Name: "CUDA_VISIBLE_DEVICES"
+    Value: "0"
+  - Name: "JOB_NAME"
+    Value: "semi-tslib-formal-train"
+  - Name: "MODEL_ID"
+    Value: "semi_formal"
+  - Name: "WANDB_RUN_NAME"
+    Value: "semi_formal"
+  - Name: "DATA_ROOT"
+    Value: "/vepfs-mlp2/datasets/semiconductor/day_demo"
+  - Name: "WANDB_PROJECT"
+    Value: "semiconductor-tslib"
+  - Name: "WANDB_MODE"
+    Value: "online"
+  - Name: "WANDB_API_KEY"
+    Value: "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"
+
+Storages:
+  - Type: "Vepfs"
+    MountPath: "/vepfs-mlp2"
+    SubPath: "mlp-public/250259/lyh"
+
+Entrypoint: |
+  set -euo pipefail
+  echo "[job] start at $(date)"
+  echo "[job] mounted workspace"
+  ls -lah /vepfs-mlp2 || true
+  echo "[job] data root: ${DATA_ROOT}"
+  nvidia-smi || true
+
+  bash /vepfs-mlp2/start_tslib_V2/bin/run_tslib_train.sh \
+    /vepfs-mlp2/start_tslib_V2/configs/semiconductor_formal.env.sh
+
+  echo "[job] done at $(date)"
